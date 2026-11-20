@@ -29,10 +29,17 @@
 其余词表的产物本次根本没有被判定过，什么都不能说明，所以只报告疑似孤儿、绝不剪切；
 否则「只编一部分」会把目录里其余的 .pq 全部当成孤儿删掉。要强制剪切时加 --prune-orphans。
 
+special/ 下放「非标准来源」的编译器：special/*/compile.py 负责把自家原始数据（json、xml、
+数据库……）写成词库根目录里的 .tsv，本脚本在编译前先统一调用它们（传 --out <本目录>），
+之后这些 .tsv 就和手写源文件一样走完整流程（元数据、增量跳过、孤儿检测都一视同仁）。
+空的 compile.py 会跳过并提示（半成品 special 目录不该拦着其它词库编译）；--dry-run 下不调用
+special 编译器，因为那会写出源文件，而 --dry-run 承诺不写任何东西。
+
 用法:
     python compile.py [--compiler-dir <路径>] [--force] [--dry-run] [--no-metadata]
                       [--prune-orphans] [源文件 ...]
     （不带源文件参数 = 编译目录下全部 .tsv/.csv；带参数 = 只编译列出的文件）
+    （两种模式都先跑一遍 special/*/compile.py 生成非标准来源的 .tsv，见上文）
 """
 
 from __future__ import annotations
@@ -43,9 +50,11 @@ import io
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+SPECIAL = HERE / "special"
 
 
 def resolve_compiler_dir(explicit: str | None) -> pathlib.Path:
@@ -106,6 +115,47 @@ def find_orphans(handled: set[pathlib.Path]) -> list[pathlib.Path]:
         for p in sorted(HERE.glob("*.pq"))
         if p.resolve() not in handled and not has_source(p)
     ]
+
+
+def run_special_producers(dry_run: bool) -> int:
+    """先跑 special/*/compile.py，把非标准来源的词库编成本目录下的常规 .tsv 源文件。
+
+    约定：每个 special 子目录下的 compile.py 负责把自家原始数据写成词库根目录（本目录）里
+    的 .tsv —— 我们显式传 --out <本目录>，免得各脚本对输出位置各有各的猜测。写出来之后它们
+    就只是普通源文件，一视同仁地走元数据 / 增量跳过 / 孤儿检测。返回 0 表示可以继续编译。
+
+    子进程不抓输出、直接继承本进程的 stdout/stderr：报错现场留在日志里，也避开管道相关的
+    沙箱限制。某个 special 编译器失败时立即返回非 0 —— 半截数据比没有数据更坏。
+    """
+    if not SPECIAL.is_dir():
+        return 0
+    scripts = sorted(SPECIAL.glob("*/compile.py"))
+    if not scripts:
+        return 0
+    if dry_run:
+        print("--dry-run：跳过 special/*/compile.py（不写任何源文件）", flush=True)
+        return 0
+    for script in scripts:
+        name = script.relative_to(HERE).as_posix()
+        # 空脚本 = 还没写完的 special 目录：提示一声跳过，别让整条编译链卡住
+        if not script.read_bytes().strip():
+            print(f"跳过空的 special 编译器: {name}", file=sys.stderr, flush=True)
+            continue
+        print(f"生成 special 源文件: {name}", flush=True)
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(script), "--out", str(HERE)],
+                # cwd 设成脚本自己的目录：让脚本按自己身边找原始数据，与调用方 cwd 无关
+                cwd=str(script.parent),
+                check=False,
+            )
+        except OSError as e:
+            print(f"special 编译器无法运行: {name} ({e})", file=sys.stderr, flush=True)
+            return 1
+        if proc.returncode != 0:
+            print(f"special 编译失败: {name}（退出码 {proc.returncode}）", file=sys.stderr, flush=True)
+            return 1
+    return 0
 
 
 def quarantine_orphans(orphans: list[pathlib.Path], prune: bool, dry_run: bool) -> tuple[int, int]:
@@ -180,6 +230,12 @@ def main() -> int:
     args = ap.parse_args()
 
     compiler_dir = resolve_compiler_dir(args.compiler_dir)
+
+    # 先让 special/*/compile.py 把非标准来源的词库生成成常规 .tsv，再做下面的常规编译：
+    # 生成物就落在本目录，因此「编译全部」时它自然进入下面的 glob，「只编指定文件」时
+    # 也不会被顺手重编（元数据 / 增量逻辑原样生效）
+    if (rc := run_special_producers(args.dry_run)) != 0:
+        return rc
 
     # pqmeta 与本文件同目录；先把它导进来，再让编译器目录排到 sys.path 最前面，
     # 免得编译器目录里的同名文件把 pqmeta 抢走（反过来 pqmeta 也不会挡编译器的导入）
