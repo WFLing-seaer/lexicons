@@ -1,0 +1,49 @@
+{slug}slug.PT	*{name}name.PT[length.L8]@pinyin.PY	{name_en}name_en.PT	{network}network.PT	{network_en}network_en.PT	{opened}opened.PT	{lines}lines.U8	{stations}stations.U16	{length_km}length_km.U16
+beijing	北京	Beijing	北京地铁	Beijing Subway	1971年1月	26	515	888
+shanghai	上海	Shanghai	上海地铁	Shanghai Metro	1993年5月	21	520	901
+guangzhou	广州	Guangzhou	广州地铁	Guangzhou Metro	1997年6月	20	379	746
+shenzhen	深圳	Shenzhen	深圳地铁	Shenzhen Metro	2004年12月	17	432	642
+hongkong	香港	Hong Kong	港铁	Hong Kong MTR	1979年10月	10	121	241
+taipei	台北	Taipei	台北捷运	Taipei Metro	1996年3月	10	157	184
+chengdu	成都	Chengdu	成都地铁	Chengdu Metro	2010年9月	17	443	696
+chongqing	重庆	Chongqing	重庆轨道交通	Chongqing Rail Transit	2004年11月	15	345	627
+hangzhou	杭州	Hangzhou	杭州地铁	Hangzhou Metro	2012年11月	14	310	520
+wuhan	武汉	Wuhan	武汉地铁	Wuhan Metro	2004年7月	13	351	581
+nanjing	南京	Nanjing	南京地铁	Nanjing Metro	2005年9月	15	289	567
+zhengzhou	郑州	Zhengzhou	郑州地铁	Zhengzhou Metro	2013年12月	13	271	415
+xian	西安	Xi'an	西安地铁	Xi'an Metro	2011年9月	12	285	424
+suzhou	苏州	Suzhou	苏州轨道交通	Suzhou Rail Transit	2012年4月	10	277	352
+qingdao	青岛	Qingdao	青岛地铁	Qingdao Metro	2015年12月	8	195	365
+tianjin	天津	Tianjin	天津地铁	Tianjin Metro	1976年10月	13	296	415
+dalian	大连	Dalian	大连地铁	Dalian Metro	2003年5月	6	106	237
+changsha	长沙	Changsha	长沙地铁	Changsha Metro	2014年4月	7	170	250
+hefei	合肥	Hefei	合肥轨道交通	Hefei Rail Transit	2016年12月	9	225	310
+ningbo	宁波	Ningbo	宁波轨道交通	Ningbo Rail Transit	2014年5月	9	210	357
+shenyang	沈阳	Shenyang	沈阳地铁	Shenyang Metro	2010年9月	6	159	217
+kunming	昆明	Kunming	昆明地铁	Kunming Metro	2012年6月	6	114	165
+guiyang	贵阳	Guiyang	贵阳轨道交通	Guiyang Metro	2017年12月	4	99	149
+wuxi	无锡	Wuxi	无锡地铁	Wuxi Metro	2014年7月	5	103	152
+fuzhou	福州	Fuzhou	福州地铁	Fuzhou Metro	2016年5月	6	121	217
+changchun	长春	Changchun	长春轨道交通	Changchun Rail Transit	2002年10月	8	168	194
+nanchang	南昌	Nanchang	南昌地铁	Nanchang Metro	2015年12月	4	122	160
+nanning	南宁	Nanning	南宁轨道交通	Nanning Metro	2016年6月	5	106	132
+wenzhou	温州	Wenzhou	温州轨道交通	Wenzhou Rail Transit	2019年1月	2	38	117
+jinhua	金华	Jinhua	金华轨道交通	Jinhua Rail Transit	2022年8月	1	30	103
+xiamen	厦门	Xiamen	厦门地铁	Xiamen Metro	2017年12月	5	99	155
+jinan	济南	Jinan	济南地铁	Jinan Metro	2019年4月	7	123	219
+harbin	哈尔滨	Harbin	哈尔滨地铁	Harbin Metro	2013年9月	3	78	93
+shijiazhuang	石家庄	Shijiazhuang	石家庄地铁	Shijiazhuang Metro	2017年6月	3	63	77
+xuzhou	徐州	Xuzhou	徐州地铁	Xuzhou Metro	2019年9月	4	76	95
+nantong	南通	Nantong	南通轨道交通	Nantong Rail Transit	2022年11月	2	45	60
+changzhou	常州	Changzhou	常州轨道交通	Changzhou Metro	2019年9月	2	44	54
+taiyuan	太原	Taiyuan	太原地铁	Taiyuan Metro	2020年12月	2	47	52
+taizhou	台州	Taizhou	台州轨道交通	Taizhou Rail Transit	2022年12月	1	15	52
+hohhot	呼和浩特	Hohhot	呼和浩特地铁	Hohhot Metro	2019年12月	2	44	49
+wuhu	芜湖	Wuhu	芜湖轨道交通	Wuhu Rail Transit	2021年10月	2	36	46
+luoyang	洛阳	Luoyang	洛阳轨道交通	Luoyang Subway	2021年3月	2	34	44
+kaohsiung	高雄	Kaohsiung	高雄捷运	Kaohsiung MRT	2008年3月	2	38	43
+dongguan	东莞	Dongguan	东莞轨道交通	Dongguan Rail Transit	2016年5月	2	40	95
+lanzhou	兰州	Lanzhou	兰州轨道交通	Lanzhou Metro	2019年6月	2	29	35
+urumqi	乌鲁木齐	Urumqi	乌鲁木齐地铁	Urumqi Metro	2018年10月	3	33	47
+taichung	台中	Taichung	台中捷运	Taichung Metro	2021年4月	1	18	17
+macau	澳门	Macau	澳门轻轨	Macau LRT	2019年12月	3	17	17
